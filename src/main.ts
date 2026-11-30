@@ -696,6 +696,46 @@ async function openSettings(): Promise<void> {
   }
 }
 
+async function checkUpdate(): Promise<void> {
+  const btn = $<HTMLButtonElement>("#check-update");
+  const install = $<HTMLButtonElement>("#install-update");
+  const result = $("#update-result");
+  btn.disabled = true;
+  result.textContent = "检查中…";
+  try {
+    const status = await Desktop.checkForUpdates();
+    if (!status.enabled) {
+      result.textContent = "当前构建未启用自动更新";
+      install.classList.add("hidden");
+      return;
+    }
+    if (status.available) {
+      result.textContent = `发现新版本 ${status.version}`;
+      install.classList.remove("hidden");
+    } else {
+      result.textContent = `已是最新版本 ${status.currentVersion}`;
+      install.classList.add("hidden");
+    }
+  } catch (err) {
+    result.textContent = errorText(err);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function installUpdate(): Promise<void> {
+  const btn = $<HTMLButtonElement>("#install-update");
+  btn.disabled = true;
+  btn.textContent = "下载中…";
+  try {
+    await Desktop.installUpdate();
+  } catch (err) {
+    toast(errorText(err), true);
+    btn.disabled = false;
+    btn.textContent = "安装并重启";
+  }
+}
+
 async function saveSettings(event: Event): Promise<void> {
   event.preventDefault();
   const patch = {
@@ -971,6 +1011,8 @@ function bindEvents(): void {
   $("#cancel-settings").addEventListener("click", () => $<HTMLDialogElement>("#settings-dialog").close());
   $("#settings-form").addEventListener("submit", (e) => void saveSettings(e));
   $("#test-ai").addEventListener("click", () => void testAI());
+  $("#check-update").addEventListener("click", () => void checkUpdate());
+  $("#install-update").addEventListener("click", () => void installUpdate());
 
   $("#refresh-news").addEventListener("click", () => void refreshNews());
   $("#analyze-news").addEventListener("click", () => void analyzePendingNews());

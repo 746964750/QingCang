@@ -288,6 +288,11 @@
           </div>
           <p class="muted small">AI 只做解释层。未配置时，估值、归因与规则建议照常工作。</p>
           <label class="checkbox-row"><input id="autostart" type="checkbox" /> 开机自启（关闭窗口后留在托盘）</label>
+          <div class="settings-inline">
+            <button type="button" id="check-update" class="btn ghost tiny">检查更新</button>
+            <button type="button" id="install-update" class="btn primary tiny hidden">安装并重启</button>
+            <span id="update-result" class="muted small"></span>
+          </div>
           <label>API Base URL<input id="set-base-url" placeholder="https://api.deepseek.com/v1" /></label>
           <label>模型<input id="set-model" placeholder="deepseek-chat" /></label>
           <label>温度<input id="set-temperature" type="number" step="0.1" min="0" max="2" /></label>

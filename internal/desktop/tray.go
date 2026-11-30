@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -20,6 +21,9 @@ type Desktop struct {
 	tray          *mygo.Tray
 	autoStartItem *mygo.MenuItem
 	quitting      atomic.Bool
+
+	updateMu      sync.Mutex
+	pendingUpdate *mygo.Update
 }
 
 // New returns the desktop service, ready to bind before the app runs.
@@ -43,6 +47,7 @@ func (d *Desktop) Attach(win *mygo.Window, icon []byte) error {
 
 	menu := mygo.NewMenu([]*mygo.MenuItem{
 		{Label: "显示主窗口", Click: func(*mygo.MenuItem, *mygo.Window) { d.Show() }},
+		{Label: "检查更新", Click: func(*mygo.MenuItem, *mygo.Window) { go d.checkUpdatesFromTray() }},
 		d.autoStartItem,
 		mygo.Separator(),
 		{Label: "退出", Click: func(*mygo.MenuItem, *mygo.Window) { d.Quit() }},

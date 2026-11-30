@@ -11,6 +11,11 @@ export default defineConfig({
   buildCommand: "bun run build:web",
   frontendDist: "dist",
   bindings: "src/mygo.ts",
+  updates: {
+    publicKey: 'YZNh5zVfGOnvJFrVo4ame5Byyo++7q/+cwRbpvwX9pY=',
+    github: "746964750/QingCang",
+    changelog: "CHANGELOG.md",
+  },
   out: "build",
   // Phones: `mygo dev -platform ios` and `-platform android` run the app on a
   // simulator, an emulator or a device (`mygo devices` lists them, and

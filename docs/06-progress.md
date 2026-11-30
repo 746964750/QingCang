@@ -48,6 +48,9 @@
 | 15:47 | P5 | P5-1c | 完成 | 更新签名密钥生成：`.keys/mygo-update.key`（私钥，本地保留）、`.keys/mygo-update.pub`；`.keys/` 已被 Git 忽略 | `npx mygo-cli keygen -o .keys`；`git check-ignore .keys/mygo-update.key` |
 | 15:52 | P5 | P5-1b | 完成 | GitHub Actions CI 跑通并升级到当前 action 主版本：`go test ./...`、`bun run typecheck`、`bun run build` 全绿，Windows 构建产物上传 artifact | run `46377097155`，2m16s 全绿；提交 `039ba14` |
 
+| 16:06 | P5 | P5-1d | 完成 | 应用内更新入口：`CheckForUpdates`/`InstallUpdate`、托盘「检查更新」通知、设置页检查/安装按钮；`mygo generate` 通过 | `internal/desktop/update.go`、`internal/desktop/tray.go`、`index.html`、`src/main.ts`；`go test ./...`、`bun run typecheck` 通过 |
+| 16:10 | P5 | P5-1e | 部分完成 | 更新配置与本地发布脚本：`updates.publicKey` 已写、`CHANGELOG.md` 建立、`scripts/release.ps1`；本机私钥构建生成 `update-windows-amd64.json`（1KB）、`jijin-0.1.0-windows-amd64.tar.gz`（9.8MB）与签名；无密钥构建自动跳过更新文件 | `MYGO_UPDATER_PRIVATE_KEY="$(cat .keys/mygo-update.key)" bun run build`；`build/windows-amd64/update-windows-amd64.json`；`scripts/release.ps1`、`.github/workflows/release.yml` |
+
 ## 待办
 
 - [x] W0-2 完成：jijin 工程首次 `mygo build` 通过
@@ -73,6 +76,6 @@
 - [x] P5-1a 完成：Git 基线 + 远程仓库 + 首次推送
 - [x] P5-1b 完成：GitHub Actions CI 全绿
 - [x] P5-1c 完成：更新签名密钥生成（私钥仅本地）
-- [ ] P5-1d 待开始：应用内检查更新入口
-- [ ] P5-1e 待开始：Release 工作流与自动更新
+- [x] P5-1d 完成：应用内检查更新入口
+- [~] P5-1e 部分完成：本机签名发布与更新清单已跑通；待决定公开仓库或 HTTPS 更新源
 - [ ] P5-1f 待证书：代码签名

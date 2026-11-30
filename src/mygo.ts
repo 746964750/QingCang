@@ -370,6 +370,18 @@ export interface TxnRow {
   note: string;
 }
 
+/**
+ * UpdateStatus is what the settings panel and tray need to know about the
+ * current update channel.
+ */
+export interface UpdateStatus {
+  enabled: boolean;
+  available: boolean;
+  currentVersion: string;
+  version: string;
+  notes: string;
+}
+
 export interface WeeklyHolding {
   fundCode: string;
   fundName: string;
@@ -559,6 +571,17 @@ export const Desktop = {
   attach: bind<[Window | null, string], void>("Desktop.Attach", (win: Window | null, icon: string) => [win, icon]),
   /** AutoStart reports whether jijin starts when the user logs in. */
   autoStart: bind<[], boolean>("Desktop.AutoStart", () => []),
+  /**
+   * CheckForUpdates asks the configured update source for a newer version.
+   * A disabled updater is not an error: development builds and package-managed
+   * installs simply have nothing to check.
+   */
+  checkForUpdates: bind<[], UpdateStatus>("Desktop.CheckForUpdates", () => []),
+  /**
+   * InstallUpdate downloads and installs the pending update, then relaunches
+   * the app. It re-checks when the user clicks install without a prior check.
+   */
+  installUpdate: bind<[], void>("Desktop.InstallUpdate", () => []),
   /**
    * Notify shows a desktop notification. Showing a second alert for the same
    * rule and fund replaces the first one instead of stacking duplicates.
