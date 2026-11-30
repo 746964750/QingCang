@@ -1,10 +1,9 @@
 name: release
 
 # 需要仓库 Secret: MYGO_UPDATER_PRIVATE_KEY（.keys/mygo-update.key 的内容）。
-# 私钥只在本机时，改用 scripts/release.ps1 手动发布，不要推送 tag。
+# 私钥只在本机时，改用 scripts/release.ps1 手动发布。
+# 默认只允许手动触发，避免未配置 Secret 时打 tag 产生失败运行。
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
