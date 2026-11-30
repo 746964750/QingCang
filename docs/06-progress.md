@@ -51,6 +51,8 @@
 | 16:06 | P5 | P5-1d | 完成 | 应用内更新入口：`CheckForUpdates`/`InstallUpdate`、托盘「检查更新」通知、设置页检查/安装按钮；`mygo generate` 通过 | `internal/desktop/update.go`、`internal/desktop/tray.go`、`index.html`、`src/main.ts`；`go test ./...`、`bun run typecheck` 通过 |
 | 16:10 | P5 | P5-1e | 部分完成 | 更新配置与本地发布脚本：`updates.publicKey` 已写、`CHANGELOG.md` 建立、`scripts/release.ps1`；本机私钥构建生成 `update-windows-amd64.json`（1KB）、`jijin-0.1.0-windows-amd64.tar.gz`（9.8MB）与签名；无密钥构建自动跳过更新文件 | `MYGO_UPDATER_PRIVATE_KEY="$(cat .keys/mygo-update.key)" bun run build`；`build/windows-amd64/update-windows-amd64.json`；`scripts/release.ps1`、`.github/workflows/release.yml` |
 
+| 16:22 | P5 | P5-1e | 完成 | 仓库转 Public；`v0.1.0` release 已发布（draft 转正式），5 个资产含安装包、更新归档与签名清单；安装版检查更新成功返回「已是最新版本 0.1.0」；本机私钥发布脚本验证通过 | `gh release view v0.1.0`；`curl .../releases/latest/download/update-windows-amd64.json`；安装版设置页检查更新 |
+
 ## 待办
 
 - [x] W0-2 完成：jijin 工程首次 `mygo build` 通过
@@ -77,5 +79,5 @@
 - [x] P5-1b 完成：GitHub Actions CI 全绿
 - [x] P5-1c 完成：更新签名密钥生成（私钥仅本地）
 - [x] P5-1d 完成：应用内检查更新入口
-- [~] P5-1e 部分完成：本机签名发布与更新清单已跑通；待决定公开仓库或 HTTPS 更新源
+- [x] P5-1e 完成：仓库转 Public；v0.1.0 release 发布；更新清单可匿名读取；安装版检查更新通过
 - [ ] P5-1f 待证书：代码签名

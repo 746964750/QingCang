@@ -126,7 +126,7 @@
 | P5-1b | GitHub Actions CI | lead | `.github/workflows/ci.yml` | push/PR 自动跑 `go test`、`typecheck`、`mygo build`，构建产物可下载 | 完成（run 46377097155，2m16s 全绿；artifact `qingcang-windows`） |
 | P5-1c | 更新签名密钥 | lead | `.keys/mygo-update.key`、`.keys/mygo-update.pub` | 公钥可写入 `updates.publicKey`；私钥只留本机且被 Git 忽略 | 完成（`.keys/` 已加入 `.gitignore`） |
 | P5-1d | 应用内检查更新 | fe-owner | `internal/desktop/update.go`、托盘菜单、设置页按钮 | 可手动检查更新、下载并重启 | 完成（`CheckForUpdates` / `InstallUpdate`；托盘「检查更新」通知；设置页按钮与安装入口；`mygo generate` 通过） |
-| P5-1e | Release 工作流与自动更新 | lead | `scripts/release.ps1`、`.github/workflows/release.yml`、`updates` 配置、`CHANGELOG.md` | 打 tag 生成 draft release，旧版本可升级 | 部分完成（本机用 `.keys` 私钥构建已生成 `update-windows-amd64.json`、9.8MB tar.gz 与签名；无密钥构建会警告并跳过更新文件；`updates.github` 指向的仓库当前为 Private，安装版读取 release 需要仓库 public 或改用 `updates.url`） |
+| P5-1e | Release 工作流与自动更新 | lead | `scripts/release.ps1`、`.github/workflows/release.yml`、`updates` 配置、`CHANGELOG.md` | 打 tag 生成 draft release，旧版本可升级 | 完成（仓库已转 public；`v0.1.0` release 已发布，含 `jijin-setup-0.1.0-amd64.exe`、`jijin-0.1.0-windows-amd64.tar.gz`、`update-windows-amd64.json` 等 5 个资产；更新清单匿名可读；安装版检查更新返回「已是最新版本 0.1.0」） |
 | P5-1f | 代码签名 | lead | `windows.certificate`、CI 证书 Secret | 安装包无 SmartScreen 拦截 | 待证书 |
 | P5-2 | 20 个交易日实盘校准 | qa-owner | `estimate_calibration` 真实样本 | 样本 ≥20，A/B/C 评级稳定 | 待开始 |
 
