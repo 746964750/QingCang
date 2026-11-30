@@ -66,6 +66,7 @@ func (a *API) Start(ctx context.Context) error {
 	transport.ResponseHeaderTimeout = 25 * time.Second
 	a.client = &http.Client{Transport: transport, Timeout: 45 * time.Second}
 	a.startScheduler()
+	go a.refreshCalibrationsQuiet(context.Background())
 	return nil
 }
 

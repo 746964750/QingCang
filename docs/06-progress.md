@@ -55,6 +55,8 @@
 
 | 16:30 | P5 | P5-1f | 暂缓 | 代码签名暂缓：无 Authenticode 证书，接受未签名发布；README 已写明 SmartScreen 绕过方式；自动更新 Ed25519 签名不受影响 | `README.md`；安装包 0.1.0 已发布且可正常安装、检查更新 |
 
+| 16:35 | P5 | P5-2 | 进行中 | 实盘校准启动：应用启动即刷新 `estimate_calibration`；21:00 净值任务对每个新净值日调用 `recordEstimateError`，覆盖「白天开着、晚上没等到 NAV」的场景；样本需真实交易日累积 | `internal/api/api.go`、`internal/api/scheduler.go`；`go test ./...` 通过 |
+
 ## 待办
 
 - [x] W0-2 完成：jijin 工程首次 `mygo build` 通过
