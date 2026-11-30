@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>晴仓 · 个人基金管理助手</title>
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img class="logo" src="/icon.png" alt="晴仓" />
+          <div>
+            <strong>晴仓</strong>
+            <span class="muted small">个人基金管理助手</span>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="主导航">
+          <button class="tab active" data-view="dashboard">仪表盘</button>
+          <button class="tab" data-view="news">新闻流</button>
+          <button class="tab" data-view="analysis">深度分析</button>
+        </nav>
+        <div class="top-actions">
+          <button id="refresh" class="btn ghost" title="拉取最新净值与估值">刷新数据</button>
+          <button id="open-settings" class="btn ghost">设置</button>
+        </div>
+      </header>
+
+      <main id="view-dashboard" class="view">
+        <section class="hero card">
+          <div class="hero-main">
+            <span class="label">总资产</span>
+            <strong id="total-asset" class="hero-number">¥0.00</strong>
+            <div class="hero-sub">
+              <span id="total-pnl" class="muted">累计 —</span>
+              <span id="total-pct" class="muted">—</span>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="label">最新净值日盈亏</span>
+              <strong id="day-pnl">—</strong>
+              <small id="day-pct" class="muted">官方净值</small>
+            </div>
+            <div class="stat">
+              <span class="label">今日估算</span>
+              <strong id="est-pnl">≈ —</strong>
+              <small id="est-pct" class="muted">盘中估值，非净值</small>
+            </div>
+            <div class="stat">
+              <span class="label">持仓</span>
+              <strong id="pos-count">0</strong>
+              <small class="muted">只基金</small>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <span id="data-status" class="pill">等待数据</span>
+            <span id="updated-at" class="muted small"></span>
+          </div>
+        </section>
+
+        <div class="grid two">
+          <section class="card">
+            <div class="card-head">
+              <h2>今日归因</h2>
+              <span class="muted small">按官方净值 / 盘中估算拆解</span>
+            </div>
+            <div id="attribution" class="attribution"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h2>估算 vs 官方净值</h2>
+              <span class="muted small">同日才比较 · 估算永不进账本</span>
+            </div>
+            <div id="estimate-list" class="estimate-list"></div>
+          </section>
+        </div>
+
+        <section class="card sector-card">
+          <div class="card-head">
+            <h2>板块热力</h2>
+            <span id="sector-meta" class="muted small">行业板块涨跌幅 · 按绝对值取前 12</span>
+          </div>
+          <div id="sector-heat" class="sector-heat"></div>
+        </section>
+
+        <section class="card positions-card">
+          <div class="card-head">
+            <h2>持仓</h2>
+            <div class="add-fund">
+              <div class="search-box">
+                <input id="fund-search" placeholder="基金代码或名称，如 510300" autocomplete="off" />
+                <div id="search-results" class="search-results hidden"></div>
+              </div>
+              <button id="add-fund" class="btn primary">添加持仓</button>
+            </div>
+          </div>
+          <div id="positions-wrap" class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>基金</th>
+                  <th class="num">占比</th>
+                  <th class="num">今日</th>
+                  <th class="num">累计</th>
+                  <th class="num">估算 / 官方净值</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="positions-body"></tbody>
+            </table>
+          </div>
+          <div id="empty-state" class="empty hidden">
+            <h3>还没有持仓</h3>
+            <p class="muted">先在上方搜索基金代码添加一只，系统会自动拉取净值、估值和季报重仓。</p>
+          </div>
+        </section>
+      </main>
+
+      <main id="view-news" class="view hidden">
+        <section class="card news-toolbar">
+          <div class="news-toolbar-main">
+            <div>
+              <h2>新闻流</h2>
+              <p class="muted small">东财快讯 · 新浪 7×24 · 财联社电报，按发布时间倒序；AI 只做解释层。</p>
+            </div>
+            <div class="news-actions">
+              <select id="news-fund" aria-label="按基金筛选"><option value="">全部基金</option></select>
+              <input id="news-search" placeholder="搜索标题或正文" autocomplete="off" />
+              <button id="refresh-news" class="btn ghost">抓取新闻</button>
+              <button id="analyze-news" class="btn primary">AI 分析待处理</button>
+            </div>
+          </div>
+          <div class="news-filters" role="group" aria-label="情绪筛选">
+            <button class="chip active" data-news-filter="">全部</button>
+            <button class="chip" data-news-filter="利好">利好</button>
+            <button class="chip" data-news-filter="利空">利空</button>
+            <button class="chip" data-news-filter="中性">中性</button>
+            <span id="news-status" class="muted small">尚未抓取</span>
+          </div>
+        </section>
+        <section id="news-list" class="news-list"></section>
+        <section id="news-empty" class="card empty hidden">
+          <h3>还没有新闻</h3>
+          <p class="muted">点击右上角“抓取新闻”，从三个来源拉取最新财经快讯。</p>
+        </section>
+      </main>
+
+      <main id="view-analysis" class="view hidden">
+        <section class="card advice-toolbar">
+          <div class="advice-toolbar-main">
+            <div>
+              <h2>深度分析</h2>
+              <p class="muted small">规则 R01–R08 只读官方净值、季报持仓与已分析新闻；盘中估算不进入成本与盈亏。</p>
+            </div>
+            <div class="advice-actions">
+              <button id="open-weekly" class="btn ghost">本周复盘</button>
+              <button id="refresh-advice" class="btn primary">重新评估</button>
+            </div>
+          </div>
+          <div class="advice-meta">
+            <div id="advice-coverage" class="advice-coverage"></div>
+            <div id="advice-thresholds" class="advice-thresholds"></div>
+          </div>
+          <details id="advice-missing" class="advice-missing hidden">
+            <summary>数据缺口</summary>
+            <ul id="advice-missing-list"></ul>
+          </details>
+        </section>
+
+        <div class="advice-grid">
+          <section class="card">
+            <div class="card-head">
+              <h3>今日建议</h3>
+              <span id="advice-count" class="muted small"></span>
+            </div>
+            <div id="advice-list" class="advice-list"></div>
+            <div id="advice-empty" class="empty hidden">
+              <p class="muted">暂无建议。点击「重新评估」，按当前持仓生成 R01–R08 建议。</p>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h3>预警记录</h3>
+              <span id="alert-count" class="muted small"></span>
+            </div>
+            <div id="alert-list" class="alert-list"></div>
+            <div id="alert-empty" class="empty hidden">
+              <p class="muted">暂无预警。</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="card calibration-card">
+          <div class="card-head">
+            <h3>估算可信度</h3>
+            <span class="muted small">20 日滚动偏差；样本 ≥5 才评级，估算永不进入账本</span>
+          </div>
+          <div id="calibration-list" class="calibration-list"></div>
+          <div id="calibration-empty" class="empty hidden"><p class="muted">还没有收盘校准样本。每个交易日 21:00 后自动累计。</p></div>
+        </section>
+
+        <section class="card journal-card">
+          <div class="card-head">
+            <h3>决策日志</h3>
+            <span class="muted small">先写下预期，到期复盘；记录不可篡改，只追加</span>
+          </div>
+          <form id="journal-form" class="journal-form">
+            <input id="journal-date" type="date" aria-label="决策日期" />
+            <input id="journal-action" placeholder="操作（如：加仓 510300 500 份）" aria-label="操作" />
+            <input id="journal-reason" placeholder="理由" aria-label="理由" />
+            <input id="journal-expected" placeholder="预期（如：3 个月跑赢沪深300）" aria-label="预期" />
+            <input id="journal-review" type="date" aria-label="复盘日期" />
+            <button class="btn primary" type="submit">记录</button>
+          </form>
+          <div id="journal-list" class="journal-list"></div>
+          <div id="journal-empty" class="empty hidden">
+            <p class="muted">还没有决策记录。每次买卖前写一行，季度复盘时回看。</p>
+          </div>
+        </section>
+      </main>
+
+      <aside id="detail" class="drawer hidden" aria-label="基金详情">
+        <div class="drawer-head">
+          <div>
+            <h2 id="detail-title">基金详情</h2>
+            <span id="detail-code" class="muted small"></span>
+          </div>
+          <button id="close-detail" class="icon-btn" aria-label="关闭">×</button>
+        </div>
+        <div class="drawer-body">
+          <div id="detail-summary" class="summary-grid"></div>
+          <section class="detail-section">
+            <div class="card-head"><h3>净值曲线</h3><span id="detail-report" class="muted small"></span></div>
+            <div id="nav-chart" class="nav-chart"></div>
+          </section>
+          <section class="detail-section">
+            <div class="card-head"><h3>季报重仓</h3></div>
+            <div id="holdings" class="holdings"></div>
+          </section>
+          <section class="detail-section">
+            <div class="card-head">
+              <h3>交易记录</h3>
+              <button id="refresh-fund" class="btn tiny ghost">刷新该基金</button>
+            </div>
+            <div id="txns" class="txns"></div>
+            <form id="txn-form" class="txn-form">
+              <select id="txn-type">
+                <option value="buy">买入</option>
+                <option value="sell">卖出</option>
+                <option value="dividend">分红</option>
+                <option value="bonus">红利再投</option>
+              </select>
+              <input id="txn-date" type="date" required />
+              <input id="txn-shares" type="number" step="0.01" min="0" placeholder="份额" />
+              <input id="txn-price" type="number" step="0.0001" min="0" placeholder="价格" />
+              <input id="txn-amount" type="number" step="0.01" min="0" placeholder="分红金额" disabled />
+              <input id="txn-fee" type="number" step="0.01" min="0" placeholder="费用" value="0" />
+              <button type="submit" class="btn primary">记账</button>
+            </form>
+          </section>
+          <section class="detail-section danger-zone">
+            <button id="delete-position" class="btn danger">删除该持仓</button>
+            <span class="muted small">会同时删除其交易记录，操作不可撤销。</span>
+          </section>
+        </div>
+      </aside>
+
+      <dialog id="weekly-dialog" class="weekly-dialog">
+        <div class="card-head">
+          <h2>本周复盘</h2>
+          <button type="button" id="close-weekly" class="icon-btn" aria-label="关闭">×</button>
+        </div>
+        <pre id="weekly-text" class="weekly-text"></pre>
+        <div class="dialog-actions">
+          <button type="button" id="copy-weekly" class="btn ghost">复制</button>
+          <button type="button" id="regen-weekly" class="btn primary">重新生成</button>
+        </div>
+      </dialog>
+
+      <dialog id="settings-dialog">
+        <form id="settings-form" method="dialog">
+          <div class="card-head">
+            <h2>设置</h2>
+            <button type="button" id="close-settings" class="icon-btn" aria-label="关闭">×</button>
+          </div>
+          <p class="muted small">AI 只做解释层。未配置时，估值、归因与规则建议照常工作。</p>
+          <label class="checkbox-row"><input id="autostart" type="checkbox" /> 开机自启（关闭窗口后留在托盘）</label>
+          <label>API Base URL<input id="set-base-url" placeholder="https://api.deepseek.com/v1" /></label>
+          <label>模型<input id="set-model" placeholder="deepseek-chat" /></label>
+          <label>温度<input id="set-temperature" type="number" step="0.1" min="0" max="2" /></label>
+          <label>月预算（元）<input id="set-budget" type="number" step="1" min="0" /></label>
+          <label>API Key<input id="set-key" type="password" placeholder="已保存的 Key 不会回显" autocomplete="off" /></label>
+          <div class="settings-inline">
+            <button type="button" id="test-ai" class="btn ghost tiny">测试连接</button>
+            <span id="ai-test-result" class="muted small"></span>
+          </div>
+          <p id="settings-key-state" class="muted small"></p>
+          <p id="ai-usage" class="muted small"></p>
+          <p id="data-dir" class="muted small"></p>
+          <div class="dialog-actions">
+            <button type="button" id="cancel-settings" class="btn ghost">取消</button>
+            <button type="submit" class="btn primary">保存</button>
+          </div>
+        </form>
+      </dialog>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

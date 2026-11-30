@@ -1,0 +1,16 @@
+node_modules/
+/dist/
+/build/
+/.mygo/
+mygo_windows_*.syso
+
+# 本地工具与并行 agent 状态
+.dsh-project-memory/
+.keys/
+*.pfx
+mygo-update.key
+*.log
+tmp-*
+p1-dom*.json
+.DS_Store
+Thumbs.db

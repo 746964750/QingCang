@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "个人基金助手 · 系统架构（MyGo 桌面端）",
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "data-path", "label": "数据采集链路", "focus": ["mkt", "news", "sched", "api", "db"], "note": "Go 后端定时用 net/http 拉行情与新闻，写入本地 SQLite 供页面读取。" },
+      { "id": "ai-path", "label": "AI 分析链路", "focus": ["api", "llm", "calc", "db"], "note": "规则引擎算动作，LLM 只负责解释与归因叙述。" }
+    ]
+  },
+  "components": [
+    { "id": "mkt", "type": "external", "label": "行情数据源", "sublabel": "东方财富 · 天天基金", "pos": [90, 220], "size": [170, 64] },
+    { "id": "sched", "type": "backend", "label": "采集调度", "sublabel": "Go 心跳 · 60s / 10min", "pos": [315, 220], "size": [180, 64] },
+    { "id": "news", "type": "external", "label": "财经新闻源", "sublabel": "门户 RSS · 公告", "pos": [545, 220], "size": [170, 64] },
+    { "id": "ui", "type": "frontend", "label": "WebView2 页面", "sublabel": "Vite + TS · ECharts", "pos": [50, 370], "size": [150, 68] },
+    { "id": "api", "type": "backend", "label": "Go 主进程", "sublabel": "mygo.Bind · 进程内 IPC", "pos": [315, 370], "size": [180, 68] },
+    { "id": "db", "type": "database", "label": "SQLite (WAL)", "sublabel": "持仓 · 净值 · 新闻", "pos": [570, 370], "size": [160, 68] },
+    { "id": "llm", "type": "external", "label": "LLM API", "sublabel": "OpenAI 兼容 · 用户自配", "pos": [315, 510], "size": [180, 64] },
+    { "id": "calc", "type": "backend", "label": "归因引擎", "sublabel": "估算 · 归因 · 校准", "pos": [570, 510], "size": [160, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "本地单机 · 无 HTTP 端口 · 进程内 IPC", "wraps": ["ui", "api", "db", "sched", "calc"] }
+  ],
+  "connections": [
+    { "id": "mkt-to-sched", "from": "mkt", "to": "sched", "label": "行情", "fromSide": "right", "toSide": "left" },
+    { "id": "news-to-sched", "from": "news", "to": "sched", "label": "新闻", "fromSide": "left", "toSide": "right" },
+    { "id": "sched-to-api", "from": "sched", "to": "api", "label": "写入快照", "variant": "dashed", "fromSide": "bottom", "toSide": "top", "labelAt": [470, 330] },
+    { "id": "ui-to-api", "from": "ui", "to": "api", "label": "IPC / JSON", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "api-to-db", "from": "api", "to": "db", "label": "SQL", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "api-to-llm", "from": "api", "to": "llm", "label": "新闻分析", "variant": "dashed", "fromSide": "bottom", "toSide": "top", "labelAt": [470, 474] },
+    { "id": "calc-to-db", "from": "calc", "to": "db", "label": "归因结果", "fromSide": "top", "toSide": "bottom", "labelAt": [706, 474] }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "采集层", "items": ["盘中 60s 拉板块与个股行情，反推估算净值", "10min 抓新闻，去重后按持仓相关度入队", "21:00 起每 30min 拉官方净值并校准估算误差"] },
+    { "dot": "emerald", "title": "应用层", "items": ["单进程 Go 同时承担采集、计算与 IPC 服务", "SQLite 官方插件（WAL，无 cgo），单文件存储无需独立数据库", "无 HTTP、无端口、无公网暴露，全部数据留在本机"] },
+    { "dot": "rose", "title": "智能层", "items": ["规则引擎产出候选动作，结果可复现", "LLM 仅做解释与优先级排序，不直接给结论", "归因必须可追溯到板块与新闻原文"] }
+  ]
+}
