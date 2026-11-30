@@ -44,6 +44,9 @@
 | 15:22 | W6 | P4-2 | 完成 | 估算校准闭环：`estimate_calibration` 表入库，20 日滚动 bias/sigma，A/B/C 评级；分析页展示样本数与评级 | `internal/store/estimates.go`、`internal/api/calibration.go`；`TestRefreshCalibrationsGradesAndPersists`（6 样本→A） |
 | 15:26 | W6 | P4-3 | 完成 | 打包与安装验证：`jijin-setup-0.1.0-amd64.exe` 静默安装 exit 0，安装版启动存活，`Uninstall.exe /S` exit 0 且目录移除；签名/在线更新为外部依赖，命令已写入计划 §11 | `build/windows-amd64/jijin.exe` 16.3MB、安装包 7.2MB；安装 0.1.1→FileVersion 0.1.1、覆盖安装 0.1.0→FileVersion 0.1.0、卸载目录移除，全部 exit 0 |
 | 15:34 | W6 | P4-4 | 完成 | 发布验收：`go test ./...` 全绿、`bun run typecheck` 通过、`bun run build` 35.5s；三页 CDP 无控制台错误；安装/卸载通过 | `go test ./... && bun run typecheck && bun run build`；`docs/assets/p3-analysis.png`、`docs/assets/p4-weekly.png` |
+| 15:47 | P5 | P5-1a | 完成 | Git 基线建立并推送到 `746964750/QingCang`：`.gitignore` 补齐 `.dsh-project-memory/`、`.keys/`、证书与临时文件；提交 `f059b07` | `git push -u origin main`；远程 `main` 与本地一致 |
+| 15:47 | P5 | P5-1c | 完成 | 更新签名密钥生成：`.keys/mygo-update.key`（私钥，本地保留）、`.keys/mygo-update.pub`；`.keys/` 已被 Git 忽略 | `npx mygo-cli keygen -o .keys`；`git check-ignore .keys/mygo-update.key` |
+| 15:52 | P5 | P5-1b | 完成 | GitHub Actions CI 跑通并升级到当前 action 主版本：`go test ./...`、`bun run typecheck`、`bun run build` 全绿，Windows 构建产物上传 artifact | run `46377097155`，2m16s 全绿；提交 `039ba14` |
 
 ## 待办
 
@@ -67,3 +70,9 @@
 - [x] P4-2 完成：估算校准 20 日 bias/sigma 入库 + A/B/C 评级
 - [x] P4-3 完成：打包与安装/卸载验证（签名/更新为外部依赖）
 - [x] P4-4 完成：发布验收（测试/类型/构建/三页 CDP/安装卸载）
+- [x] P5-1a 完成：Git 基线 + 远程仓库 + 首次推送
+- [x] P5-1b 完成：GitHub Actions CI 全绿
+- [x] P5-1c 完成：更新签名密钥生成（私钥仅本地）
+- [ ] P5-1d 待开始：应用内检查更新入口
+- [ ] P5-1e 待开始：Release 工作流与自动更新
+- [ ] P5-1f 待证书：代码签名

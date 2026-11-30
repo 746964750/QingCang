@@ -118,6 +118,18 @@
 | P4-3 | 打包、签名、自动更新 | lead | `build/` 产物、`mygo.config.ts` updates | 安装包可装、可卸载、可升级 | 完成（构建/安装/卸载/覆盖升级：0.1.0 静默安装 exit 0，安装版启动存活；安装 0.1.1 后 FileVersion=0.1.1，覆盖安装 0.1.0 后 FileVersion=0.1.0；`Uninstall.exe /S` exit 0 且目录移除。代码签名与在线更新需 Windows 证书和 HTTPS 更新源，配置项与步骤见 §11） |
 | P4-4 | 发布验收 | qa-owner | 发布检查单 | 全部验收项通过 | 完成（`go test ./...` 全绿；`bun run typecheck` 通过；`bun run build` 35.5s，`jijin.exe` 16.3MB + 安装包 7.2MB；仪表盘/新闻/分析三页 CDP 控制台 0 错误；安装/卸载实测通过） |
 
+### Wave 7 · P5 发布硬化（进行中）
+
+| ID | 任务 | 负责人 | 产出 | 验收 | 状态 |
+|---|---|---|---|---|---|
+| P5-1a | Git 基线与远程仓库 | lead | `.gitignore`、首次提交、`origin/main` | 远程仓库 Private、`main` 可推送、工作区干净 | 完成（`746964750/QingCang`，基线 `f059b07`） |
+| P5-1b | GitHub Actions CI | lead | `.github/workflows/ci.yml` | push/PR 自动跑 `go test`、`typecheck`、`mygo build`，构建产物可下载 | 完成（run 46377097155，2m16s 全绿；artifact `qingcang-windows`） |
+| P5-1c | 更新签名密钥 | lead | `.keys/mygo-update.key`、`.keys/mygo-update.pub` | 公钥可写入 `updates.publicKey`；私钥只留本机且被 Git 忽略 | 完成（`.keys/` 已加入 `.gitignore`） |
+| P5-1d | 应用内检查更新 | fe-owner | `internal/desktop/update.go`、托盘菜单 | 可手动检查更新、下载并重启 | 待开始 |
+| P5-1e | Release 工作流与自动更新 | lead | `.github/workflows/release.yml`、`updates` 配置 | 打 tag 生成 draft release，旧版本可升级 | 待开始 |
+| P5-1f | 代码签名 | lead | `windows.certificate`、CI 证书 Secret | 安装包无 SmartScreen 拦截 | 待证书 |
+| P5-2 | 20 个交易日实盘校准 | qa-owner | `estimate_calibration` 真实样本 | 样本 ≥20，A/B/C 评级稳定 | 待开始 |
+
 ---
 
 ## 4. 并行波次与依赖
