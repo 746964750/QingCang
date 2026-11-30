@@ -127,7 +127,7 @@
 | P5-1c | 更新签名密钥 | lead | `.keys/mygo-update.key`、`.keys/mygo-update.pub` | 公钥可写入 `updates.publicKey`；私钥只留本机且被 Git 忽略 | 完成（`.keys/` 已加入 `.gitignore`） |
 | P5-1d | 应用内检查更新 | fe-owner | `internal/desktop/update.go`、托盘菜单、设置页按钮 | 可手动检查更新、下载并重启 | 完成（`CheckForUpdates` / `InstallUpdate`；托盘「检查更新」通知；设置页按钮与安装入口；`mygo generate` 通过） |
 | P5-1e | Release 工作流与自动更新 | lead | `scripts/release.ps1`、`.github/workflows/release.yml`、`updates` 配置、`CHANGELOG.md` | 打 tag 生成 draft release，旧版本可升级 | 完成（仓库已转 public；`v0.1.0` release 已发布，含 `jijin-setup-0.1.0-amd64.exe`、`jijin-0.1.0-windows-amd64.tar.gz`、`update-windows-amd64.json` 等 5 个资产；更新清单匿名可读；安装版检查更新返回「已是最新版本 0.1.0」） |
-| P5-1f | 代码签名 | lead | `windows.certificate`、CI 证书 Secret | 安装包无 SmartScreen 拦截 | 待证书 |
+| P5-1f | 代码签名 | lead | `windows.certificate`、CI 证书 Secret | 安装包无 SmartScreen 拦截 | 暂缓（接受未签名）：无证书，P5-1f 不阻塞发布；自动更新 Ed25519 独立有效，SmartScreen 提示按 README 手动绕过；后续可接 SignPath Foundation 免费 OSS 签名或购买 OV 证书 |
 | P5-2 | 20 个交易日实盘校准 | qa-owner | `estimate_calibration` 真实样本 | 样本 ≥20，A/B/C 评级稳定 | 待开始 |
 
 ---

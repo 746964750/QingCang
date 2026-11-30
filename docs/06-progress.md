@@ -53,6 +53,8 @@
 
 | 16:22 | P5 | P5-1e | 完成 | 仓库转 Public；`v0.1.0` release 已发布（draft 转正式），5 个资产含安装包、更新归档与签名清单；安装版检查更新成功返回「已是最新版本 0.1.0」；本机私钥发布脚本验证通过 | `gh release view v0.1.0`；`curl .../releases/latest/download/update-windows-amd64.json`；安装版设置页检查更新 |
 
+| 16:30 | P5 | P5-1f | 暂缓 | 代码签名暂缓：无 Authenticode 证书，接受未签名发布；README 已写明 SmartScreen 绕过方式；自动更新 Ed25519 签名不受影响 | `README.md`；安装包 0.1.0 已发布且可正常安装、检查更新 |
+
 ## 待办
 
 - [x] W0-2 完成：jijin 工程首次 `mygo build` 通过
@@ -80,4 +82,4 @@
 - [x] P5-1c 完成：更新签名密钥生成（私钥仅本地）
 - [x] P5-1d 完成：应用内检查更新入口
 - [x] P5-1e 完成：仓库转 Public；v0.1.0 release 发布；更新清单可匿名读取；安装版检查更新通过
-- [ ] P5-1f 待证书：代码签名
+- [~] P5-1f 暂缓：接受未签名，后续可接 SignPath 免费 OSS 签名或 OV 证书
